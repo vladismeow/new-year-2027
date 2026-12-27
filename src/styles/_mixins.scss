@@ -1,0 +1,28 @@
+@use 'tokens' as *;
+
+@mixin safe-padding($top: 0px, $right: 20px, $bottom: 0px, $left: 20px) {
+  padding-top: calc(env(safe-area-inset-top, 0px) + #{$top});
+  padding-right: calc(env(safe-area-inset-right, 0px) + #{$right});
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + #{$bottom});
+  padding-left: calc(env(safe-area-inset-left, 0px) + #{$left});
+}
+
+@mixin full-layer {
+  position: absolute;
+  inset: 0;
+}
+
+@mixin display-caps($size, $tracking: 0.14em) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: 600;
+  letter-spacing: $tracking;
+  text-transform: uppercase;
+}
+
+/// Short phones (iPhone SE, landscape desktop windows).
+@mixin short-screen {
+  @media (max-height: 700px) {
+    @content;
+  }
+}

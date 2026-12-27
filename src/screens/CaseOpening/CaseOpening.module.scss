@@ -1,0 +1,105 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.screen {
+  @include full-layer;
+  @include safe-padding(96px, 0px, 24px, 0px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @include short-screen {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
+  }
+}
+
+/* Static stage lighting: a warm beam from above, a halo behind the strip and its reflection below. */
+.atmosphere {
+  @include full-layer;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.beam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 160%;
+  height: 62%;
+  transform: translateX(-50%);
+  background: radial-gradient(40% 100% at 50% 0%, rgba(255, 214, 140, 0.2), transparent 75%);
+
+  // Spotlight cone falling onto the strip; two overlapping cones fake a soft edge.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 82%;
+    transform: translateX(-50%);
+    clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+    background: linear-gradient(180deg, rgba(255, 220, 160, 0) 0%, rgba(255, 220, 160, 0.05) 100%);
+  }
+
+  &::before {
+    width: 78%;
+  }
+
+  &::after {
+    width: 58%;
+  }
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 140%;
+  height: 60%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(245, 196, 107, 0.17), transparent 70%);
+}
+
+.floor {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 120%;
+  height: 34%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(38% 30% at 50% 12%, rgba(255, 210, 140, 0.13), transparent 80%),
+    radial-gradient(50% 45% at 50% 30%, rgba(143, 216, 255, 0.06), transparent 80%);
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.title {
+  @include display-caps(15px, 0.24em);
+  margin-right: -0.24em;
+}
+
+.caption {
+  font-size: 14px;
+  color: $color-text-dim;
+}
+
+.strip {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  // Keeps the strip optically centered: header weight above, empty space below.
+  padding-bottom: 8vh;
+}

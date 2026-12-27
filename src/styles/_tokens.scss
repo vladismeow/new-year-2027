@@ -1,0 +1,30 @@
+// Palette
+$color-bg-0: #07080d;
+$color-bg-1: #0e1220;
+$color-bg-2: #161b2e;
+$color-text: #f3f1ea;
+$color-text-dim: rgba(243, 241, 234, 0.62);
+$color-text-faint: rgba(243, 241, 234, 0.38);
+$color-gold: #f5c46b;
+$color-gold-deep: #c8913a;
+$color-frost: #8fd8ff;
+$color-line: rgba(245, 196, 107, 0.28);
+
+// Typography
+$font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+$font-body: 'Manrope', -apple-system, system-ui, sans-serif;
+
+// Motion
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+// Layers
+$z-background: 0;
+$z-snow-back: 1;
+$z-content: 2;
+$z-snow-front: 3;
+$z-garland: 4;
+$z-ui: 5;
+
+// Layout
+$content-max-width: 460px;

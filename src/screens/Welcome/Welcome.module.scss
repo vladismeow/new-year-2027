@@ -1,0 +1,128 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.welcome {
+  @include full-layer;
+  @include safe-padding(100px, 24px, 18px, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  text-align: center;
+
+  @include short-screen {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.greeting {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: $color-text-dim;
+}
+
+.nickname {
+  font-family: $font-display;
+  font-size: clamp(34px, 11vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  background: linear-gradient(180deg, #fff6df 0%, $color-gold 55%, $color-gold-deep 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(245, 196, 107, 0.35));
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.caseSlot {
+  width: min(104cqw, 132cqh, 372px);
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.caseTitle {
+  @include display-caps(15px, 0.24em);
+  margin-right: -0.24em;
+  color: $color-text;
+}
+
+.divider {
+  width: 64px;
+  height: 1px;
+  margin: 10px 0 8px;
+  background: linear-gradient(90deg, transparent, $color-gold, transparent);
+}
+
+.caseMeta {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(243, 241, 234, 0.86);
+}
+
+.gold {
+  color: $color-gold;
+  text-shadow: 0 0 14px rgba(245, 196, 107, 0.35);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+
+  @include short-screen {
+    margin-top: 12px;
+  }
+}
+
+.hintSlot {
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 196, 107, 0.22);
+  background: rgba(10, 12, 22, 0.55);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(243, 241, 234, 0.84);
+}
+
+.hintIcon {
+  width: 16px;
+  height: 16px;
+  color: $color-gold;
+}

@@ -1,0 +1,413 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+$card-width: clamp(132px, 36vw, 188px);
+$card-gap: 6px;
+$frame-pad: 16px;
+$gold: #ffd24d;
+
+.roulette {
+  position: relative;
+  width: 100%;
+}
+
+/* Light around the strip that takes the color of the item being read during deceleration. */
+.ambient {
+  position: absolute;
+  inset: -85% -10%;
+  opacity: 0.5;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(50% 50% at 50% 50%, var(--ambient) 0%, transparent 72%);
+    transition: opacity 0.5s ease;
+  }
+}
+
+.frame {
+  position: relative;
+  padding: $frame-pad 0;
+  background:
+    linear-gradient(180deg, rgba(255, 220, 150, 0.05), rgba(255, 220, 150, 0) 30%),
+    linear-gradient(180deg, rgba(5, 7, 13, 0.72), rgba(10, 13, 24, 0.84));
+  border-top: 1px solid rgba(245, 196, 107, 0.22);
+  border-bottom: 1px solid rgba(245, 196, 107, 0.22);
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  // Room for the focused card to scale up without being clipped.
+  padding: 6px 0;
+  margin: -6px 0;
+}
+
+.track {
+  display: flex;
+  column-gap: $card-gap;
+  width: max-content;
+  will-change: transform;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  width: $card-width;
+  aspect-ratio: 0.84;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0d17;
+
+  // Thin rarity outline.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border-radius: inherit;
+    border: 1px solid var(--rarity);
+    opacity: 0.38;
+    pointer-events: none;
+  }
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, #1b2134 0%, #10141f 56%, #080a12 100%);
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 118%;
+  aspect-ratio: 1.25;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, var(--glow) 0%, transparent 100%);
+  opacity: 0.38;
+}
+
+.floorShadow {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 60%;
+  height: 11%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.imageBox {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 4px 3px 0;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gloss {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(158deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 34%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 32%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.focus {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 50% 40%, rgba(255, 255, 255, 0.2), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.text {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 9px 11px;
+  min-width: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.weapon {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+// Long skin names wrap to a second line instead of being cut.
+.skin {
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.weapon {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(243, 241, 234, 0.6);
+}
+
+.skin {
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-text;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  height: 3px;
+  background: var(--rarity);
+  box-shadow: 0 0 10px var(--rarity);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 22px;
+    background: linear-gradient(0deg, var(--rarity), transparent);
+    opacity: 0.22;
+  }
+}
+
+/* Knives and gloves: gold frame, sparks and an iridescent sweep. */
+.special {
+  &::after {
+    border-color: $gold;
+    opacity: 0.75;
+  }
+
+  .bg {
+    background:
+      radial-gradient(110% 60% at 50% 100%, rgba(255, 196, 77, 0.2), transparent 70%),
+      radial-gradient(120% 70% at 50% 0%, rgba(255, 236, 190, 0.1), transparent 62%),
+      repeating-linear-gradient(135deg, rgba(255, 220, 150, 0.03) 0 1px, transparent 1px 5px),
+      linear-gradient(180deg, #2a2414 0%, #15120b 56%, #0b0906 100%);
+  }
+
+  .glow {
+    opacity: 0.5;
+  }
+}
+
+.sparks i {
+  position: absolute;
+  z-index: 4;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(90deg, transparent 40%, #fff6d6 50%, transparent 60%),
+    linear-gradient(0deg, transparent 40%, #fff6d6 50%, transparent 60%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle 2.4s ease-in-out infinite;
+
+  &:nth-child(1) {
+    top: 12%;
+    left: 14%;
+  }
+  &:nth-child(2) {
+    top: 22%;
+    right: 12%;
+    animation-delay: 0.8s;
+  }
+  &:nth-child(3) {
+    top: 54%;
+    left: 70%;
+    animation-delay: 1.6s;
+  }
+}
+
+.iridescent {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 55%;
+    background: linear-gradient(
+      100deg,
+      transparent 0%,
+      rgba(255, 214, 140, 0.16) 30%,
+      rgba(255, 170, 220, 0.16) 48%,
+      rgba(150, 255, 225, 0.16) 64%,
+      transparent 100%
+    );
+    transform: translateX(-130%) skewX(-14deg);
+    animation: iridescent 3.6s ease-in-out infinite;
+  }
+}
+
+.fadeLeft,
+.fadeRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 14%;
+  pointer-events: none;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(90deg, rgba(7, 8, 13, 0.92), rgba(7, 8, 13, 0));
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(270deg, rgba(7, 8, 13, 0.92), rgba(7, 8, 13, 0));
+}
+
+.pointer {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: 50%;
+  z-index: 3;
+  width: 0;
+  pointer-events: none;
+}
+
+.pointerLine {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -0.5px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 196, 107, 0.7),
+    rgba(255, 243, 212, 0.55) 50%,
+    rgba(245, 196, 107, 0.7)
+  );
+  opacity: 0.8;
+}
+
+.pointerTop,
+.pointerBottom {
+  position: absolute;
+  left: -9px;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  filter: drop-shadow(0 0 6px rgba(245, 196, 107, 0.8));
+}
+
+.pointerTop {
+  top: 0;
+  border-top: 12px solid $color-gold;
+}
+
+.pointerBottom {
+  bottom: 0;
+  border-bottom: 12px solid $color-gold;
+}
+
+.landed {
+  .card {
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s $ease-out-expo;
+  }
+
+  .card:not(.winner) {
+    opacity: 0.22;
+  }
+
+  .winner {
+    z-index: 1;
+    transform: scale(1.06);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .glow {
+      opacity: 0.85;
+      transition: opacity 0.7s ease;
+    }
+
+    .focus {
+      opacity: 0.8;
+      transition: opacity 0.7s ease;
+    }
+  }
+
+  .pointer {
+    opacity: 0.4;
+    transition: opacity 0.5s ease;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@keyframes iridescent {
+  0% {
+    transform: translateX(-130%) skewX(-14deg);
+  }
+  60%,
+  100% {
+    transform: translateX(260%) skewX(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparks i,
+  .iridescent::after {
+    animation: none;
+  }
+}

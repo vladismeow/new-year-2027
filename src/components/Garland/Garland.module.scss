@@ -1,0 +1,83 @@
+@use 'tokens' as *;
+
+.garland {
+  position: absolute;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: $z-garland;
+  pointer-events: none;
+
+  svg {
+    overflow: visible;
+  }
+}
+
+.wire {
+  fill: none;
+  stroke: #1a1e2a;
+  stroke-width: 1.8;
+}
+
+.wireHighlight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 0.6;
+  transform: translateY(-0.6px);
+}
+
+.socket {
+  fill: #2a2f3d;
+}
+
+.glass {
+  opacity: 0.28;
+  transition:
+    opacity 0.35s ease var(--on-delay),
+    fill 0.8s ease;
+}
+
+.shine {
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.35s ease var(--on-delay);
+}
+
+.glow {
+  opacity: 0;
+  transition: opacity 0.5s ease var(--on-delay);
+}
+
+.lit {
+  .glass {
+    opacity: 1;
+  }
+
+  .shine {
+    opacity: 0.55;
+  }
+
+  .glow {
+    opacity: 1;
+  }
+
+  .twinkle {
+    animation: twinkle var(--twinkle-duration) ease-in-out var(--twinkle-delay) infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit .twinkle {
+    animation: none;
+  }
+}

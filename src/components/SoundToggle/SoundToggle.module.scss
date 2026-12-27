@@ -1,0 +1,32 @@
+@use 'tokens' as *;
+
+.toggle {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 58px);
+  right: calc(env(safe-area-inset-right, 0px) + 14px);
+  z-index: $z-ui;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(14, 18, 32, 0.72);
+  border: 1px solid rgba(245, 196, 107, 0.22);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.speaker {
+  fill: $color-text;
+}
+
+.wave {
+  fill: none;
+  stroke: $color-gold;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}

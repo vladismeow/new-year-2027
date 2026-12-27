@@ -1,0 +1,117 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 34px;
+  border-radius: 16px;
+  isolation: isolate;
+  text-decoration: none;
+
+  &:disabled {
+    pointer-events: none;
+  }
+}
+
+.primary {
+  min-width: 240px;
+  background: linear-gradient(180deg, #2a2213 0%, #151109 100%);
+  border: 1px solid rgba(245, 196, 107, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 190, 0.35),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+  overflow: visible;
+
+  .label {
+    @include display-caps(14px, 0.16em);
+    margin-right: -0.16em;
+    background: linear-gradient(180deg, #fff3d4 0%, $color-gold 70%, #d9a14d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.ghost {
+  min-height: 44px;
+  padding: 0 18px;
+
+  .label {
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text-dim;
+    text-decoration: underline;
+    text-decoration-color: rgba(243, 241, 234, 0.25);
+    text-underline-offset: 4px;
+  }
+}
+
+.label {
+  position: relative;
+  z-index: 2;
+}
+
+.halo {
+  position: absolute;
+  inset: -22px -30px;
+  z-index: -1;
+  border-radius: 40px;
+  background: radial-gradient(closest-side, rgba(245, 196, 107, 0.32), rgba(245, 196, 107, 0));
+  animation: pulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 240, 200, 0.28) 50%, transparent 100%);
+    transform: translateX(-120%) skewX(-18deg);
+    animation: sheen 3.6s ease-in-out 1.2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .sheen::after {
+    animation: none;
+  }
+}

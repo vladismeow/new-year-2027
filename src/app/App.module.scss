@@ -1,0 +1,10 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.flash {
+  @include full-layer;
+  z-index: $z-ui + 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #fffaf0 0%, #ffe8b8 35%, #f5c46b 75%, #c8913a 100%);
+}
